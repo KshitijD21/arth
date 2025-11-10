@@ -19,7 +19,7 @@ export default function AboutUs() {
       className="py-20 lg:py-32 bg-white relative overflow-hidden"
     >
       {/* Background elements */}
-      <div className="absolute top-1/4 right-0 w-1/3 h-1/3 bg-[#34D399]/5 blur-3xl rounded-full" />
+      <div className="absolute top-1/4 right-0 w-1/3 h-1/3 bg-[#7030A0]/5 blur-3xl rounded-full" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Who We Are */}
@@ -31,7 +31,7 @@ export default function AboutUs() {
             variants={slideInLeft}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181C20] mb-6">
-              Who <span className="text-[#34D399]">We Are</span>
+              Who <span className="text-[#7030A0]">We Are</span>
             </h2>
             <div className="space-y-4 text-lg text-[#6B7280]">
               <p>
@@ -57,10 +57,10 @@ export default function AboutUs() {
                 { icon: Users, label: "Expert Team", value: "50+" },
                 { icon: Target, label: "Industries", value: "12+" },
               ].map((stat, index) => (
-                <Card key={index} className="border-[#34D399]/20">
+                <Card key={index} className="border-[#7030A0]/20">
                   <CardContent className="p-6 flex items-center gap-4">
-                    <div className="w-12 h-12 bg-[#34D399]/10 rounded-lg flex items-center justify-center">
-                      <stat.icon className="w-6 h-6 text-[#34D399]" />
+                    <div className="w-12 h-12 bg-[#7030A0]/10 rounded-lg flex items-center justify-center">
+                      <stat.icon className="w-6 h-6 text-[#7030A0]" />
                     </div>
                     <div>
                       <div className="text-2xl font-bold text-[#181C20]">
@@ -103,9 +103,9 @@ export default function AboutUs() {
           className="grid md:grid-cols-2 gap-8 mb-24"
         >
           <motion.div variants={fadeInUp}>
-            <Card className="h-full bg-gradient-to-br from-[#34D399]/10 to-transparent border-[#34D399]/30">
+            <Card className="h-full bg-gradient-to-br from-[#7030A0]/10 to-transparent border-[#7030A0]/30">
               <CardContent className="p-8">
-                <div className="w-14 h-14 bg-[#34D399] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-[#7030A0] rounded-xl flex items-center justify-center mb-6">
                   <Target className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-[#181C20] mb-4">
@@ -121,9 +121,9 @@ export default function AboutUs() {
           </motion.div>
 
           <motion.div variants={fadeInUp}>
-            <Card className="h-full bg-gradient-to-br from-[#34D399]/10 to-transparent border-[#34D399]/30">
+            <Card className="h-full bg-gradient-to-br from-[#7030A0]/10 to-transparent border-[#7030A0]/30">
               <CardContent className="p-8">
-                <div className="w-14 h-14 bg-[#34D399] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-[#7030A0] rounded-xl flex items-center justify-center mb-6">
                   <TrendingUp className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-[#181C20] mb-4">
@@ -148,7 +148,7 @@ export default function AboutUs() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-[#181C20] mb-6">
-            Our <span className="text-[#34D399]">Approach</span>
+            Our <span className="text-[#7030A0]">Approach</span>
           </h2>
           <p className="text-lg text-[#6B7280] max-w-3xl mx-auto">
             We follow a structured, proven methodology to deliver compliance
@@ -164,7 +164,7 @@ export default function AboutUs() {
           className="relative"
         >
           {/* Timeline line */}
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#34D399]/20" />
+          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#7030A0]/20" />
 
           <div className="space-y-12">
             {[
@@ -200,15 +200,15 @@ export default function AboutUs() {
               >
                 {index % 2 === 0 ? (
                   <>
-                    <Card className="lg:ml-auto w-full lg:max-w-md hover:shadow-xl transition-shadow border-[#34D399]/20">
+                    <Card className="lg:ml-auto w-full lg:max-w-md hover:shadow-xl transition-shadow border-[#7030A0]/20">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="text-5xl font-bold text-[#34D399]/20">
+                          <div className="text-5xl font-bold text-[#7030A0]/20">
                             {phase.step}
                           </div>
                           <div>
                             <h3 className="text-xl font-bold text-[#181C20] mb-2 flex items-center gap-2">
-                              <CheckCircle2 className="w-5 h-5 text-[#34D399]" />
+                              <CheckCircle2 className="w-5 h-5 text-[#7030A0]" />
                               {phase.title}
                             </h3>
                             <p className="text-[#6B7280]">
@@ -223,15 +223,15 @@ export default function AboutUs() {
                 ) : (
                   <>
                     <div className="hidden lg:block" />
-                    <Card className="w-full lg:max-w-md hover:shadow-xl transition-shadow border-[#34D399]/20">
+                    <Card className="w-full lg:max-w-md hover:shadow-xl transition-shadow border-[#7030A0]/20">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="text-5xl font-bold text-[#34D399]/20">
+                          <div className="text-5xl font-bold text-[#7030A0]/20">
                             {phase.step}
                           </div>
                           <div>
                             <h3 className="text-xl font-bold text-[#181C20] mb-2 flex items-center gap-2">
-                              <CheckCircle2 className="w-5 h-5 text-[#34D399]" />
+                              <CheckCircle2 className="w-5 h-5 text-[#7030A0]" />
                               {phase.title}
                             </h3>
                             <p className="text-[#6B7280]">
@@ -245,7 +245,7 @@ export default function AboutUs() {
                 )}
 
                 {/* Timeline dot */}
-                <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#34D399] rounded-full border-4 border-white shadow-lg" />
+                <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#7030A0] rounded-full border-4 border-white shadow-lg" />
               </motion.div>
             ))}
           </div>

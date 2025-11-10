@@ -1,17 +1,13 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const router = useRouter();
 
   // Generate network nodes - using useState to ensure stable random values
   const [nodes] = React.useState(() =>
@@ -71,7 +67,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-white via-purple-50/50 to-purple-100/30 overflow-hidden"
     >
       {/* Multi-layered Animated Background System */}
       <div className="absolute inset-0 overflow-hidden">
@@ -87,16 +83,16 @@ export default function HeroSection() {
               height: `${40 + blob.scale * 20}%`,
               background:
                 blob.id % 3 === 0
-                  ? "radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 100%)"
+                  ? "radial-gradient(circle, rgba(112, 48, 160, 0.12) 0%, rgba(112, 48, 160, 0.06) 50%, transparent 100%)"
                   : blob.id % 3 === 1
-                  ? "radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(37, 99, 235, 0.03) 50%, transparent 100%)"
-                  : "radial-gradient(circle, rgba(52, 211, 153, 0.05) 0%, rgba(6, 182, 212, 0.02) 50%, transparent 100%)",
+                  ? "radial-gradient(circle, rgba(112, 48, 160, 0.1) 0%, rgba(112, 48, 160, 0.05) 50%, transparent 100%)"
+                  : "radial-gradient(circle, rgba(112, 48, 160, 0.08) 0%, rgba(112, 48, 160, 0.04) 50%, transparent 100%)",
             }}
             animate={{
               x: [0, blob.moveX, -blob.moveX / 2, 0],
               y: [0, blob.moveY, -blob.moveY / 2, 0],
               scale: [1, 1.1, 0.95, 1],
-              opacity: [0.6, 1, 0.8, 0.6],
+              opacity: [0.7, 1, 0.8, 0.7],
             }}
             transition={{
               duration: blob.duration,
@@ -122,7 +118,7 @@ export default function HeroSection() {
           {dotsGrid.map((dot) => (
             <motion.div
               key={`dot-${dot.id}`}
-              className="absolute w-0.5 h-0.5 rounded-full bg-[#34D399]"
+              className="absolute w-0.5 h-0.5 rounded-full bg-[#7030A0]"
               style={{
                 left: `${dot.x}%`,
                 top: `${dot.y}%`,
@@ -157,9 +153,9 @@ export default function HeroSection() {
         >
           <defs>
             <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#34D399" stopOpacity="0" />
-              <stop offset="50%" stopColor="#34D399" stopOpacity="1" />
-              <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+              <stop offset="0%" stopColor="#7030A0" stopOpacity="0" />
+              <stop offset="50%" stopColor="#7030A0" stopOpacity="1" />
+              <stop offset="100%" stopColor="#7030A0" stopOpacity="0" />
             </linearGradient>
             <linearGradient
               id="lineGradient2"
@@ -169,7 +165,7 @@ export default function HeroSection() {
               y2="100%"
             >
               <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
-              <stop offset="50%" stopColor="#34D399" stopOpacity="1" />
+              <stop offset="50%" stopColor="#7030A0" stopOpacity="1" />
               <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -237,7 +233,7 @@ export default function HeroSection() {
         {nodes.map((node) => (
           <motion.div
             key={`node-${node.id}`}
-            className="absolute w-1.5 h-1.5 rounded-full bg-[#34D399]"
+            className="absolute w-1.5 h-1.5 rounded-full bg-[#7030A0]"
             style={{
               left: `${node.x}%`,
               top: `${node.y}%`,
@@ -258,7 +254,7 @@ export default function HeroSection() {
           >
             {/* Expanding ring pulse */}
             <motion.div
-              className="absolute inset-0 rounded-full border border-[#34D399]/30"
+              className="absolute inset-0 rounded-full border border-[#7030A0]/30"
               animate={{
                 scale: [1, 3, 1],
                 opacity: [0.1, 0, 0.1],
@@ -275,7 +271,7 @@ export default function HeroSection() {
 
         {/* Subtle ambient glow overlay */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-[#34D399]/[0.02] via-transparent to-[#3B82F6]/[0.02]"
+          className="absolute inset-0 bg-gradient-to-t from-[#7030A0]/[0.02] via-transparent to-[#3B82F6]/[0.02]"
           animate={{
             opacity: [0.3, 0.6, 0.3],
           }}
@@ -302,7 +298,7 @@ export default function HeroSection() {
                 },
               },
             }}
-            className="text-white space-y-8"
+            className="space-y-8"
           >
             <motion.div
               variants={{
@@ -311,7 +307,7 @@ export default function HeroSection() {
               }}
               className="flex justify-center"
             >
-              <span className="px-4 py-2 bg-[#34D399]/20 text-[#34D399] rounded-full text-sm font-medium border border-[#34D399]/30">
+              <span className="px-4 py-2 bg-[#7030A0]/20 text-[#7030A0] rounded-full text-sm font-medium border border-[#7030A0]/30">
                 Trusted Compliance Partner
               </span>
             </motion.div>
@@ -321,16 +317,16 @@ export default function HeroSection() {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0 },
               }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-[#181C20]"
             >
               Navigate Compliance with{" "}
-              <span className="text-[#34D399] relative inline-block">
+              <span className="text-[#7030A0] relative inline-block">
                 Confidence
                 <motion.span
                   initial={{ width: 0 }}
                   animate={{ width: "100%" }}
                   transition={{ delay: 0.8, duration: 0.8 }}
-                  className="absolute bottom-2 left-0 h-1 bg-[#34D399]/50 blur-sm"
+                  className="absolute bottom-2 left-0 h-1 bg-[#7030A0]/50 blur-sm"
                 />
               </span>
             </motion.h1>
@@ -340,7 +336,7 @@ export default function HeroSection() {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0 },
               }}
-              className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto"
+              className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto"
             >
               Expert compliance consulting solutions tailored for modern
               businesses. We transform regulatory complexity into strategic
@@ -361,8 +357,8 @@ export default function HeroSection() {
                 "Industry-Leading Solutions",
               ].map((point, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#34D399] flex-shrink-0" />
-                  <span className="text-gray-300 text-sm sm:text-base">
+                  <CheckCircle2 className="w-5 h-5 text-[#7030A0] flex-shrink-0" />
+                  <span className="text-gray-600 text-sm sm:text-base">
                     {point}
                   </span>
                 </div>
@@ -379,7 +375,7 @@ export default function HeroSection() {
             >
               <Button
                 size="lg"
-                onClick={() => scrollToSection("#contact")}
+                onClick={() => router.push("/contact-us")}
                 className="group"
               >
                 Get Started
@@ -388,7 +384,7 @@ export default function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => scrollToSection("#services")}
+                onClick={() => router.push("/services")}
                 className="bg-transparent"
               >
                 Explore Services
@@ -412,7 +408,7 @@ export default function HeroSection() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="w-6 h-10 border-2 border-[#34D399]/50 rounded-full flex items-start justify-center p-2"
+          className="w-6 h-10 border-2 border-[#7030A0]/50 rounded-full flex items-start justify-center p-2"
         >
           <motion.div
             animate={{ y: [0, 12, 0] }}
@@ -421,7 +417,7 @@ export default function HeroSection() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="w-1.5 h-1.5 bg-[#34D399] rounded-full"
+            className="w-1.5 h-1.5 bg-[#7030A0] rounded-full"
           />
         </motion.div>
       </motion.div>

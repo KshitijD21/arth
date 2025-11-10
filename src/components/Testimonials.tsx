@@ -22,18 +22,18 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-br from-[#181C20] to-[#2A2F35] relative overflow-hidden">
+    <section className="py-20 lg:py-32 bg-white relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-5">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 border-2 border-[#34D399] rounded-full"
+          className="absolute top-1/4 left-1/4 w-64 h-64 border-2 border-[#7030A0] rounded-full"
         />
         <motion.div
           animate={{ rotate: -360 }}
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 border-2 border-[#34D399] rounded-full"
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 border-2 border-[#7030A0] rounded-full"
         />
       </div>
 
@@ -46,10 +46,10 @@ export default function Testimonials() {
           variants={fadeInUp}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-            What Our <span className="text-[#34D399]">Clients Say</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181C20] mb-6">
+            What Our <span className="text-[#7030A0]">Clients Say</span>
           </h2>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg text-gray-600">
             Trusted by leading organizations across industries for exceptional
             compliance solutions.
           </p>
@@ -65,28 +65,28 @@ export default function Testimonials() {
               exit={{ opacity: 0, x: -100 }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="bg-white/5 backdrop-blur-sm border-[#34D399]/20">
+              <Card className="bg-white border-[#7030A0]/20 shadow-lg">
                 <CardContent className="p-8 sm:p-12">
-                  <Quote className="w-16 h-16 text-[#34D399]/30 mb-6" />
+                  <Quote className="w-16 h-16 text-[#7030A0]/30 mb-6" />
 
-                  <p className="text-xl sm:text-2xl text-white font-light leading-relaxed mb-8">
+                  <p className="text-xl sm:text-2xl text-[#181C20] font-light leading-relaxed mb-8">
                     &ldquo;{testimonials[currentIndex].quote}&rdquo;
                   </p>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-[#34D399]/20 flex items-center justify-center">
-                      <span className="text-2xl font-bold text-[#34D399]">
+                    <div className="w-16 h-16 rounded-full bg-[#7030A0]/20 flex items-center justify-center">
+                      <span className="text-2xl font-bold text-[#7030A0]">
                         {testimonials[currentIndex].author.charAt(0)}
                       </span>
                     </div>
                     <div>
-                      <div className="font-bold text-white text-lg">
+                      <div className="font-bold text-[#181C20] text-lg">
                         {testimonials[currentIndex].author}
                       </div>
-                      <div className="text-gray-400">
+                      <div className="text-gray-600">
                         {testimonials[currentIndex].role}
                       </div>
-                      <div className="text-[#34D399] text-sm">
+                      <div className="text-[#7030A0] text-sm">
                         {testimonials[currentIndex].company}
                       </div>
                     </div>
@@ -102,7 +102,7 @@ export default function Testimonials() {
               variant="outline"
               size="icon"
               onClick={prevTestimonial}
-              className="bg-transparent hover:bg-[#34D399]/20"
+              className="bg-transparent hover:bg-[#7030A0]/20"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
@@ -115,7 +115,7 @@ export default function Testimonials() {
                   onClick={() => setCurrentIndex(index)}
                   className={`w-2 h-2 rounded-full transition-all ${
                     index === currentIndex
-                      ? "bg-[#34D399] w-8"
+                      ? "bg-[#7030A0] w-8"
                       : "bg-gray-500 hover:bg-gray-400"
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
@@ -127,7 +127,7 @@ export default function Testimonials() {
               variant="outline"
               size="icon"
               onClick={nextTestimonial}
-              className="bg-transparent hover:bg-[#34D399]/20"
+              className="bg-transparent hover:bg-[#7030A0]/20"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>
@@ -144,17 +144,17 @@ export default function Testimonials() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="bg-white/5 backdrop-blur-sm border-[#34D399]/20 h-full hover:border-[#34D399]/40 transition-colors">
+              <Card className="bg-white border-[#7030A0]/20 h-full hover:border-[#7030A0]/40 transition-colors shadow-lg">
                 <CardContent className="p-6">
-                  <Quote className="w-10 h-10 text-[#34D399]/30 mb-4" />
-                  <p className="text-gray-300 text-sm mb-4 line-clamp-4">
+                  <Quote className="w-10 h-10 text-[#7030A0]/30 mb-4" />
+                  <p className="text-gray-700 text-sm mb-4 line-clamp-4">
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
                   <div className="text-sm">
-                    <div className="font-semibold text-white">
+                    <div className="font-semibold text-[#181C20]">
                       {testimonial.author}
                     </div>
-                    <div className="text-gray-400 text-xs">
+                    <div className="text-gray-600 text-xs">
                       {testimonial.role}
                     </div>
                   </div>

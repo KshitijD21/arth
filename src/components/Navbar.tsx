@@ -1,56 +1,67 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import ServicesMegamenu from "@/components/ServicesMegamenu";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Industries", href: "#industries" },
-  { name: "Clients", href: "#clients" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services", hasMegamenu: true },
+  { name: "Industries", href: "/industries" },
+  { name: "Clients", href: "/clients" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      // Scrollspy logic
-      const sections = navLinks.map((link) => link.href.substring(1));
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("#")) {
+      // If we're not on home page, navigate to home first
+      if (pathname !== "/") {
+        router.push(`/${href}`);
+      } else {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
       setIsMobileMenuOpen(false);
+    } else {
+      // Navigate to page
+      router.push(href);
+      setIsMobileMenuOpen(false);
+    }
+  };
+
+  const handleServicesClick = (
+    e: React.MouseEvent,
+    isMobile: boolean = false
+  ) => {
+    if (isMobile) {
+      e.preventDefault();
+      setIsMobileServicesOpen(!isMobileServicesOpen);
+    } else {
+      // On desktop, clicking navigates to services page
+      router.push("/services");
     }
   };
 
@@ -61,11 +72,11 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled
-          ? "bg-[#181C20]/95 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
+          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-[#7030A0]/10"
+          : "bg-white/80 backdrop-blur-sm"
       )}
     >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.div
@@ -80,42 +91,64 @@ export default function Navbar() {
                 e.preventDefault();
                 scrollToSection("#home");
               }}
-              className="text-2xl font-bold text-white"
+              className="text-2xl font-bold text-[#181C20]"
             >
-              <span className="text-[#34D399]">Arth</span> Compliance
+              <span className="text-[#7030A0]">Arth</span> Compliance
             </a>
           </motion.div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link, index) => (
-              <motion.a
+              <motion.div
                 key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.href);
-                }}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index }}
-                className={cn(
-                  "text-sm font-medium transition-colors relative group",
-                  activeSection === link.href.substring(1)
-                    ? "text-[#34D399]"
-                    : "text-gray-300 hover:text-white"
-                )}
+                className="relative"
+                onMouseEnter={() => link.hasMegamenu && setIsServicesOpen(true)}
+                onMouseLeave={() =>
+                  link.hasMegamenu && setIsServicesOpen(false)
+                }
               >
-                {link.name}
-                <span
+                <a
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (link.hasMegamenu) {
+                      handleServicesClick(e);
+                    } else {
+                      scrollToSection(link.href);
+                    }
+                  }}
                   className={cn(
-                    "absolute -bottom-1 left-0 h-0.5 bg-[#34D399] transition-all duration-300",
-                    activeSection === link.href.substring(1)
-                      ? "w-full"
-                      : "w-0 group-hover:w-full"
+                    "text-sm font-medium transition-colors relative group flex items-center gap-1",
+                    pathname === link.href
+                      ? "text-[#7030A0]"
+                      : "text-gray-600 hover:text-[#7030A0]"
                   )}
-                />
-              </motion.a>
+                  aria-haspopup={link.hasMegamenu}
+                  aria-expanded={link.hasMegamenu && isServicesOpen}
+                >
+                  {link.name}
+                  {link.hasMegamenu && (
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 transition-transform",
+                        isServicesOpen && "rotate-180"
+                      )}
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      "absolute -bottom-1 left-0 h-0.5 bg-[#7030A0] transition-all duration-300",
+                      pathname === link.href
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
+                    )}
+                  />
+                </a>
+              </motion.div>
             ))}
           </div>
 
@@ -127,8 +160,8 @@ export default function Navbar() {
             className="hidden md:block"
           >
             <Button
-              onClick={() => scrollToSection("#contact")}
-              className="relative overflow-hidden group"
+              onClick={() => router.push("/contact-us")}
+              className="relative overflow-hidden group bg-[#7030A0] hover:bg-[#7030A0]/90"
             >
               <span className="relative z-10">Contact Us</span>
             </Button>
@@ -137,7 +170,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
+            className="md:hidden text-[#181C20] p-2 hover:bg-[#7030A0]/10 rounded-lg transition-colors"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
@@ -146,6 +179,18 @@ export default function Navbar() {
               <Menu className="w-6 h-6" />
             )}
           </button>
+        </div>
+
+        {/* Services Megamenu - Desktop only */}
+        <div
+          className="hidden md:block"
+          onMouseEnter={() => setIsServicesOpen(true)}
+          onMouseLeave={() => setIsServicesOpen(false)}
+        >
+          <ServicesMegamenu
+            isOpen={isServicesOpen}
+            onClose={() => setIsServicesOpen(false)}
+          />
         </div>
 
         {/* Mobile Menu */}
@@ -160,27 +205,58 @@ export default function Navbar() {
             >
               <div className="py-4 space-y-4">
                 {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(link.href);
-                    }}
-                    className={cn(
-                      "block px-4 py-2 text-base font-medium rounded-lg transition-colors",
-                      activeSection === link.href.substring(1)
-                        ? "text-[#34D399] bg-[#34D399]/10"
-                        : "text-gray-300 hover:text-white hover:bg-white/10"
+                  <div key={link.name}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        if (link.hasMegamenu) {
+                          handleServicesClick(e, true);
+                        } else {
+                          e.preventDefault();
+                          scrollToSection(link.href);
+                        }
+                      }}
+                      className={cn(
+                        "flex items-center justify-between px-4 py-2 text-base font-medium rounded-lg transition-colors",
+                        pathname === link.href
+                          ? "text-[#7030A0] bg-[#7030A0]/10"
+                          : "text-gray-600 hover:text-[#7030A0] hover:bg-[#7030A0]/5"
+                      )}
+                    >
+                      {link.name}
+                      {link.hasMegamenu && (
+                        <ChevronDown
+                          className={cn(
+                            "w-4 h-4 transition-transform",
+                            isMobileServicesOpen && "rotate-180"
+                          )}
+                        />
+                      )}
+                    </a>
+
+                    {/* Mobile Services Submenu */}
+                    {link.hasMegamenu && isMobileServicesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="mt-2 ml-4 space-y-2"
+                      >
+                        <ServicesMegamenu
+                          isOpen={isMobileServicesOpen}
+                          onClose={() => {
+                            setIsMobileServicesOpen(false);
+                            setIsMobileMenuOpen(false);
+                          }}
+                        />
+                      </motion.div>
                     )}
-                  >
-                    {link.name}
-                  </a>
+                  </div>
                 ))}
                 <div className="px-4 pt-2">
                   <Button
-                    onClick={() => scrollToSection("#contact")}
-                    className="w-full"
+                    onClick={() => router.push("/contact-us")}
+                    className="w-full bg-[#7030A0] hover:bg-[#7030A0]/90"
                   >
                     Contact Us
                   </Button>

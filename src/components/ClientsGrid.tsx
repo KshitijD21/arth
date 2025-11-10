@@ -13,7 +13,7 @@ export default function ClientsGrid() {
       className="py-20 lg:py-32 bg-white relative overflow-hidden"
     >
       {/* Background decoration */}
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-[#34D399]/5 blur-3xl rounded-full" />
+      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-[#7030A0]/5 blur-3xl rounded-full" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -26,7 +26,7 @@ export default function ClientsGrid() {
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181C20] mb-6">
             Trusted by{" "}
-            <span className="text-[#34D399]">Leading Organizations</span>
+            <span className="text-[#7030A0]">Leading Organizations</span>
           </h2>
           <p className="text-lg text-[#6B7280]">
             Join hundreds of companies that rely on Arth Compliance Solutions
@@ -47,7 +47,7 @@ export default function ClientsGrid() {
               key={client.id}
               variants={fadeInUp}
               whileHover={{ scale: 1.05 }}
-              className="aspect-square bg-[#F5F6FA] rounded-xl flex items-center justify-center p-6 hover:bg-white hover:shadow-lg transition-all duration-300 group border-2 border-transparent hover:border-[#34D399]/20 relative overflow-hidden"
+              className="aspect-square bg-[#F5F6FA] rounded-xl flex items-center justify-center p-6 hover:bg-white hover:shadow-lg transition-all duration-300 group border-2 border-transparent hover:border-[#7030A0]/20 relative overflow-hidden"
             >
               {/* Shimmer effect */}
               <motion.div
@@ -65,7 +65,7 @@ export default function ClientsGrid() {
                   height={80}
                   className="w-full h-auto object-contain opacity-60 group-hover:opacity-100 transition-opacity"
                 />
-                <p className="text-xs text-center mt-2 text-[#6B7280] group-hover:text-[#34D399] transition-colors font-medium">
+                <p className="text-xs text-center mt-2 text-[#6B7280] group-hover:text-[#7030A0] transition-colors font-medium">
                   {client.name}
                 </p>
               </div>
